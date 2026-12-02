@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Completadas · Recordatorios académicos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" th:href="@{/css/miestilo.css}">
+    </head>
+    <body class="bg-body-secondary min-vh-100" data-bs-theme="light">
+
+        <!-- Barra de navegación: cada opción abre su propia página -->
+        <nav class="navbar fixed-top bg-body-tertiary bg-opacity-75 border-bottom barra">
+            <div class="container-fluid">
+                <ul class="nav nav-pills justify-content-center mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/registrar}">Registrar tarea</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/pendientes}">Pendientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" th:href="@{/completadas}">Completadas</a>
+                    </li>
+                </ul>
+                <!-- Usuario que inició sesión con Facebook y botón para salir -->
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small text-body-secondary" th:text="${nombre}">Usuario</span>
+                    <form th:action="@{/logout}" method="post" class="m-0">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill">Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container pt-5 pb-5">
+
+            <!-- Mensajes (por ejemplo, si falla completar o borrar) -->
+            <div id="mensaje" class="alert rounded-4 mt-4 mb-0 d-none" role="alert"></div>
+
+            <!-- Tareas completadas (todo el ancho) -->
+            <section id="completadas" class="mt-4">
+                <div class="card border-0 shadow-sm rounded-5">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="card-title h3 fw-bold mb-1">Completadas</h2>
+                        <p class="text-body-secondary mb-4">Tareas que ya entregaste.</p>
+                        <div id="listaCompletadas" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Confirmación para borrar -->
+        <div class="modal fade" id="modalBorrar" tabindex="-1" aria-labelledby="tituloBorrar" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow rounded-5 p-2">
+                    <div class="modal-header border-0 pb-0">
+                        <h2 class="modal-title h4 fw-bold" id="tituloBorrar">Borrar tarea</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">¿Seguro que quieres borrar <strong id="nombreBorrar"></strong>?</p>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" id="btnConfirmarBorrar" class="btn btn-danger rounded-pill">Borrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- Nuestro JS: consume la API /api/tareas -->
+        <script th:src="@{/js/tareas.js}"></script>
+    </body>
+</html>

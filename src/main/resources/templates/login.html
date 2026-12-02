@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Iniciar sesión · Recordatorios académicos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" th:href="@{/css/miestilo.css}">
+    </head>
+    <body class="bg-body-secondary min-vh-100 d-flex align-items-center" data-bs-theme="light">
+
+        <main class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-5">
+                        <div class="card-body p-4 p-md-5 text-center">
+                            <h1 class="fw-bold mb-2">Recordatorios académicos</h1>
+                            <p class="text-body-secondary mb-4">Inicia sesión para ver y registrar tus tareas y fechas de entrega.</p>
+
+                            <!-- Avisos que manda Spring Security en la dirección (?error o ?salio) -->
+                            <div th:if="${param.error}" class="alert alert-danger rounded-4">
+                                No se pudo iniciar sesión con Facebook. Inténtalo otra vez.
+                            </div>
+                            <div th:if="${param.salio}" class="alert alert-success rounded-4">
+                                Cerraste sesión correctamente.
+                            </div>
+
+                            <!-- Este enlace lo atiende Spring Security: nos lleva a la página OFICIAL de Facebook -->
+                            <a th:href="@{/oauth2/authorization/facebook}" class="btn btn-facebook btn-lg rounded-pill w-100">
+                                Continuar con Facebook
+                            </a>
+
+                            <p class="small text-body-secondary mt-4 mb-0">
+                                Tu contraseña se escribe en la página de Facebook, no en esta aplicación.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </body>
+</html>

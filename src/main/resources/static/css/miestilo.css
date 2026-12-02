@@ -1,0 +1,107 @@
+
+:root,
+[data-bs-theme="light"] {
+    --bs-secondary-bg: #f5f5f7;
+}
+
+/* Botones verdes (variables oficiales de Bootstrap) */
+.btn-success {
+    --bs-btn-bg: #248a3d;
+    --bs-btn-border-color: #248a3d;
+    --bs-btn-hover-bg: #1e7534;
+    --bs-btn-hover-border-color: #1e7534;
+    --bs-btn-active-bg: #1e7534;
+    --bs-btn-active-border-color: #1e7534;
+    --bs-btn-focus-shadow-rgb: 52, 199, 89;
+}
+
+/* Pestañas de la barra en verde */
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #248a3d;
+}
+
+.nav-pills .nav-link:not(.active) {
+    color: var(--bs-body-color);
+}
+
+/* Aro verde al enfocar los campos */
+.form-control:focus {
+    background-color: #fff;
+    border-color: #34c759;
+    box-shadow: 0 0 0 0.25rem rgba(52, 199, 89, 0.25);
+}
+
+/* Vidrio esmerilado en la barra (Bootstrap no lo trae) */
+.barra {
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Al saltar a una sección, que la barra fija no la tape */
+section {
+    scroll-margin-top: 5rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ===================== Recordatorios (SpringDataFinal) ===================== */
+
+/* Números grandes del resumen */
+.numero {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Cada tarea: una franja de color a la izquierda según lo urgente que es */
+.tarea {
+    border-left: 0.35rem solid #34c759;
+}
+
+.tarea.urgente {
+    border-left-color: #ff9f0a;
+}
+
+.tarea.vencida {
+    border-left-color: #dc3545;
+}
+
+/* Cuadrito con el día y el mes de la entrega */
+.fecha-bloque {
+    min-width: 3.6rem;
+    background-color: #e8f5ec;
+    color: #1e7534;
+}
+
+.tarea.urgente .fecha-bloque {
+    background-color: #fff3e0;
+    color: #b25e00;
+}
+
+.tarea.vencida .fecha-bloque {
+    background-color: #fdecee;
+    color: #b02a37;
+}
+
+/* Las completadas se ven tachadas */
+.tarea-completada .titulo {
+    text-decoration: line-through;
+    color: var(--bs-secondary-color);
+}
+
+/* Botón "Continuar con Facebook" (azul de Facebook) */
+.btn-facebook {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #1877f2;
+    --bs-btn-border-color: #1877f2;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #166fe5;
+    --bs-btn-hover-border-color: #166fe5;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #1464d0;
+    --bs-btn-active-border-color: #1464d0;
+    font-weight: 600;
+}
